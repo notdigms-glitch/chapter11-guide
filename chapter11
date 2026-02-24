@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 11: The North (1790–1860)</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+Pro:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fafafa;
+            min-height: 100vh;
+            box-shadow: 0 0 50px rgba(0,0,0,0.3);
+        }
+        
+        header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5em;
+            font-weight: 900;
+            margin-bottom: 10px;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.3em;
+            font-weight: 300;
+            opacity: 0.9;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .period {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 20px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        
+        nav {
+            background: #2c3e50;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        nav a {
+            color: #ecf0f1;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-size: 0.9em;
+        }
+        
+        nav a:hover {
+            background: #e74c3c;
+            transform: translateY(-2px);
+        }
+        
+        main {
+            padding: 40px;
+        }
+        
+        section {
+            margin-bottom: 50px;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #e74c3c;
+            transition: transform 0.3s;
+        }
+        
+        section:hover {
+            transform: translateX(5px);
+        }
+        
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: #2c3e50;
+            font-size: 2em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        h2::before {
+            content: '▸';
+            color: #e74c3c;
+            font-size: 1.5em;
+        }
+        
+        h3 {
+            color: #34495e;
+            font-size: 1.4em;
+            margin: 25px 0 15px 0;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .comparison-table th {
+            background: #2c3e50;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 700;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .comparison-table tr:hover {
+            background: #e8f4f8;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #e74c3c, #f39c12);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #e74c3c;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 25px;
+            width: 15px;
+            height: 15px;
+            background: #e74c3c;
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #e74c3c;
+        }
+        
+        .timeline-year {
+            font-weight: 900;
+            color: #e74c3c;
+            font-size: 1.3em;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .qa-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .qa-box strong {
+            color: #856404;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .vocab-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid #3498db;
+        }
+        
+        .vocab-card strong {
+            color: #2c3e50;
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .impact-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .impact-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .impact-card h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-style: italic;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8em;
+            font-weight: 700;
+            margin-right: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            main { padding: 20px; }
+            section { padding: 25px; }
+            nav ul { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Chapter 11</h1>
+            <p class="subtitle">From Artisan Workshops to Industrial Empire</p>
+            <span class="period">THE NORTH • 1790–1860</span>
+        </header>
+        
+        <nav>
+            <ul>
+                <li><a href="#industrial">Industrial Revolution</a></li>
+                <li><a href="#factory">Factory Systems</a></li>
+                <li><a href="#transport">Transportation</a></li>
+                <li><a href="#tech">Technology</a></li>
+                <li><a href="#analysis">Analysis</a></li>
+                <li><a href="#timeline">Timeline</a></li>
+                <li><a href="#qa">Q&A</a></li>
+            </ul>
+        </nav>
+        
+        <main>
+            <section id="industrial">
+                <h2>The Industrial Revolution</h2>
+                <div class="highlight-box">
+                    <strong>Definition:</strong> The fundamental shift from handmade goods to machine manufacturing, creating the factory system, faster production, and cheaper goods while restructuring American society, economy, and labor relations.
+                </div>
+                
+                <h3>Key Figures & Innovations</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <strong>Samuel Slater</strong>
+                        <span class="badge">1793</span>
+                        "Father of American Industry." Opened first U.S. textile mill in Pawtucket, RI. Smuggled British textile knowledge from memory.
+                    </div>
+                    <div class="vocab-card">
+                        <strong>Eli Whitney</strong>
+                        <span class="badge">1798</span>
+                        Developed interchangeable parts for muskets. Pioneered precision manufacturing; foundation of modern assembly line.
+                    </div>
+                    <div class="vocab-card">
+                        <strong>Francis Cabot Lowell</strong>
+                        <span class="badge">1814</span>
+                        Created integrated textile mill in Waltham, MA. Combined all textile processes under one roof; inspired Lowell System.
+                    </div>
+                </div>
+                
+                <h3>Critical Vocabulary</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <strong>Interchangeable Parts</strong>
+                        Identical pieces that replace one another; no custom fitting needed. Enables division of labor and mass production.
+                    </div>
+                    <div class="vocab-card">
+                        <strong>Mass Production</strong>
+                        Efficient production of large quantities of goods using standardized components and specialized labor.
+                    </div>
+                </div>
+            </section>
+            
+            <section id="factory">
+                <h2>Factory Systems & Labor</h2>
+                
+                <h3>System Comparison</h3>
+                <table class="comparison-table">
+                    <tr>
+                        <th>Feature</th>
+                        <th>Rhode Island System (Slater)</th>
+                        <th>Lowell System (Lowell)</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Workforce</strong></td>
+                        <td>Entire families (children as young as 7)</td>
+                        <td>Young, unmarried women (ages 15–30)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Housing</strong></td>
+                        <td>Company-owned tenements</td>
+                        <td>Boardinghouses with strict moral supervision</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Labor Division</strong></td>
+                        <td>Simple, repetitive tasks</td>
+                        <td>More varied tasks, still repetitive</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Rationale</strong></td>
+                        <td>Maximize output via cheap family labor</td>
+                        <td>"Reform" approach: educated, temporary workforce</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Legacy</strong></td>
+                        <td>Exploitative child labor; spread through Northeast</td>
+                        <td>First major female industrial workforce</td>
+                    </tr>
+                </table>
+                
+                <div class="highlight-box">
+                    <strong>Why the Lowell System Matters:</strong> It created America's first large-scale female workforce outside domestic service, challenging Victorian "separate spheres" ideology—though within carefully controlled boundaries.
+                </div>
+                
+                <h3>Working Conditions</h3>
+                <ul style="margin-left: 20px; line-height: 2;">
+                    <li>12–14 hour workdays, 6 days per week</li>
+                    <li>Frequent wage cuts during economic downturns</li>
+                    <li>Speed-ups: owners increased machine pace for more output</li>
+                    <li>Dangerous conditions: no safety regulations; machinery caused frequent injuries</li>
+                </ul>
+                
+                <h3>Labor Resistance</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <strong>1834 Lowell Mill Girls Strike</strong>
+                        800 women walked out against wage cuts—one of nation's first major female strikes.
+                    </div>
+                    <div class="vocab-card">
+                        <strong>1842 Commonwealth v. Hunt</strong>
+                        Massachusetts Supreme Court legalized trade unions (previously viewed as criminal conspiracies).
+                    </div>
+                </div>
+                
+                <h3>Sarah G. Bagley (1806–1889)</h3>
+                <div class="qa-box">
+                    <strong>Pioneer Labor Organizer</strong>
+                    Founded Lowell Female Labor Reform Association (1844). Led petition drives for 10-hour workday. Published <em>The Voice of Industry</em> newspaper. One of the first working-class women to organize industrial workers; challenged the notion that female workers were docile and temporary.
+                </div>
+            </section>
+            
+            <section id="transport">
+                <h2>The Transportation Revolution</h2>
+                
+                <div class="highlight-box">
+                    <strong>Definition:</strong> Dramatically increased the speed and affordability of travel and trade, creating national markets and enabling westward expansion.
+                </div>
+                
+                <h3>Key Innovations</h3>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">1807</span>
+                        <strong>Steamboat (Robert Fulton)</strong><br>
+                        Made upstream river travel practical; opened Midwest to eastern markets.
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1825</span>
+                        <strong>Erie Canal Completed</strong><br>
+                        Connected Hudson River to Great Lakes; reduced transport costs by 90%; made New York City the nation's commercial capital.
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1830</span>
+                        <strong>Steam Locomotive</strong><br>
+                        Enabled year-round transport; created national market; stimulated iron and steel industries.
+                    </div>
+                </div>
+                
+                <h3>Supreme Court Case: Gibbons v. Ogden (1824)</h3>
+                <div class="qa-box">
+                    <strong>Landmark Decision</strong>
+                    Chief Justice John Marshall ruled that federal government has sole authority over interstate commerce. Struck down New York's steamboat monopoly. Established federal supremacy in regulating national economy; enabled later railroad regulation and New Deal programs.
+                </div>
+            </section>
+            
+            <section id="tech">
+                <h2>Technological Advances</h2>
+                
+                <h3>Communication & Production</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <strong>Telegraph (1844)</strong>
+                        <span class="badge">Samuel Morse</span>
+                        Instant communication across distance; revolutionized business, journalism, and railroad scheduling.
+                    </div>
+                    <div class="vocab-card">
+                        <strong>Sewing Machine (1846/1851)</strong>
+                        <span class="badge">Howe/Singer</span>
+                        Transformed clothing production; created ready-to-wear industry.
+                    </div>
+                </div>
+                
+                <h3>Agricultural Mechanization</h3>
+                <div class="vocab-grid">
+                    <div class="vocab-card">
+                        <strong>Steel Plow (1837)</strong>
+                        <span class="badge">John Deere</span>
+                        Cut through prairie soil; enabled Midwestern wheat bonanza.
+                    </div>
+                    <div class="vocab-card">
+                        <strong>Mechanical Reaper (1834)</strong>
+                        <span class="badge">Cyrus McCormick</span>
+                        Reduced harvest labor by 50%; allowed larger farms.
+                    </div>
+                </div>
+                
+                <div class="highlight-box">
+                    <strong>Critical Connection:</strong> These innovations actually <em>increased</em> demand for western farmland, intensifying conflicts over slavery's expansion—mechanized northern farms competed with slave-based southern agriculture.
+                </div>
+            </section>
+            
+            <section id="analysis">
+                <h2>Deep Analysis: Causes & Effects</h2>
+                
+                <h3>Root Causes</h3>
+                <ol style="margin-left: 20px; line-height: 2;">
+                    <li>British industrial model observed by American merchants</li>
+                    <li>War of 1812 blockade cut off British imports, forcing domestic manufacturing</li>
+                    <li>Capital accumulation from shipping sought new investment outlets</li>
+                    <li>Surplus rural workers, immigrants, and women/children provided cheap workforce</li>
+                </ol>
+                
+                <h3>Transformative Effects</h3>
+                <div class="impact-section">
+                    <div class="impact-card">
+                        <h4>Economic</h4>
+                        Shift from commercial to industrial capitalism. Wage labor replaced self-employment. Creation of business cycles.
+                    </div>
+                    <div class="impact-card">
+                        <h4>Social</h4>
+                        Urbanization (+500% 1820–1860). 4.2 million immigrants (1840–1860). New class formations.
+                    </div>
+                    <div class="impact-card">
+                        <h4>Environmental</h4>
+                        Deforestation for fuel/ties. Coal replaced wood. Unregulated pollution.
+                    </div>
+                    <div class="impact-card">
+                        <h4>Political</h4>
+                        Rising free labor ideology. North vs. South divergence. Sectional conflict fuel.
+                    </div>
+                </div>
+            </section>
+            
+            <section id="timeline">
+                <h2>Master Timeline</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-year">1793</span>
+                        First U.S. textile mill (Samuel Slater, Rhode Island)
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1798</span>
+                        Interchangeable parts proposal (Eli Whitney)
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1807</span>
+                        Steamboat success (Robert Fulton)
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1814</span>
+                        Integrated textile mill (Francis Cabot Lowell)
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1824</span>
+                        Gibbons v. Ogden decision
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1825</span>
+                        Erie Canal completed
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1830</span>
+                        Steam locomotive operational
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1834</span>
+                        Lowell Mill Girls Strike
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1837</span>
+                        Steel plow (John Deere)
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1842</span>
+                        Commonwealth v. Hunt legalizes unions
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1844</span>
+                        Telegraph (Samuel Morse); Lowell Female Labor Reform Association founded
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1846</span>
+                        Sewing machine (Elias Howe)
+                    </div>
+                    <div class="timeline-item">
+                        <span class="timeline-year">1851</span>
+                        Sewing machine improvements (Isaac Singer)
+                    </div>
+                </div>
+            </section>
+            
+            <section id="qa">
+                <h2>Essential Questions & Answers</h2>
+                
+                <div class="qa-box">
+                    <strong>Q: What provided power for machines in early mills?</strong>
+                    Flowing water turned waterwheels, which turned gears connected to belts that moved machinery. Mills were located on rivers (Fall Line cities). Steam power became dominant after 1850.
+                </div>
+                
+                <div class="qa-box">
+                    <strong>Q: How do interchangeable parts help modern assembly lines work?</strong>
+                    Identical parts fit every product the same way—no custom-fitting needed. This enables division of labor, speeds up assembly, allows easy repairs, and makes mass production possible.
+                </div>
+                
+                <div class="qa-box">
+                    <strong>Q: Did recruitment advertisements work for mill owners?</strong>
+                    Yes. Evidence: Slater owned 13 mills by 1835; Rhode Island system spread throughout Northeast. Ads promising steady work attracted families, though this "success" involved child labor and cycles of poverty.
+                </div>
+                
+                <div class="qa-box">
+                    <strong>Q: What was the condition of mill workers' hands? Why?</strong>
+                    Scratched, swollen, and infected. Workers (often children) straightened threads entering power looms—a job that routinely cut hands. No workers' compensation existed; injured workers were fired.
+                </div>
+                
+                <div class="qa-box">
+                    <strong>Q: Where were most railroads located in 1850?</strong>
+                    The Northeast and Mid-Atlantic, connecting major cities to interior regions.
+                </div>
+                
+                <div class="qa-box">
+                    <strong>Q: How did railroads modify the landscape?</strong>
+                    Deforestation for ties and fuel; new towns at junctions; coal and iron ore mining; habitat fragmentation; wetlands drained for track beds; eventually led to time zone standardization.
+                </div>
+            </section>
+            
+            <section>
+                <h2>Why This Matters</h2>
+                <div class="highlight-box">
+                    The Industrial North (1790–1860) created foundations for:
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Union victory in Civil War (superior manufacturing, railroads, finance)</li>
+                        <li>The Gilded Age (1865–1900 wealth concentration)</li>
+                        <li>20th-century labor movements</li>
+                        <li>Modern urban, industrial, technologically-driven America</li>
+                    </ul>
+                </div>
+                <p style="margin-top: 20px; font-size: 1.1em; text-align: center; font-style: italic; color: #555;">
+                    <strong>Key Takeaway:</strong> Industrialization wasn't inevitable or purely progressive—it was a contested process creating both unprecedented wealth and new exploitation forms.
+                </p>
+            </section>
+        </main>
+        
+        <footer>
+            <p>Chapter 11 Study Guide • Enhanced Edition • 2024</p>
+        </footer>
+    </div>
+</body>
+</html>
